@@ -262,31 +262,37 @@ saturated function
 
 ----
 
-=Tensorflow=
+=Tensorflow软件=
 
-TensorFlow：opensource machine intelligence libraries
+TensorFlow是一个用数据流图(Data flow Graph)进行数值计算的软件库。计算图中的节点表示的数学运算，而计算图的边代表它们之间传送的多维数据阵列（张量）。计算图中的操作都是并发执行的，图中的节点的可变状态（Mutable states）在图的执行中是可以共享的。
+
+TensorFlow: is an open source software library for high performance numerical computation.
+
+Numerical Computing with MATLAB
 
 ==TensorFlow原理==
 
-TensorFlow是一个用数据流图进行数值计算的软件库。图中的节点表示的数学运算，而图的边代表它们之间传送的多维数据阵列（张量）。
-
 Tensor（张量）意味着N维数组。Tensor的1维形式是向量，2维是矩阵；图像可以用三维Tensor（行，列，颜色）来表示。
 
-TensorFlow用于模型训练过程的数据流图，包括训练数据的读取和转换，队列，参数的更新以及周期性监测点生成。计算图中的操作都是并发执行的，图中的节点的可变状态（Mutable states）在图的执行中是可以共享的。
+TensorFlow用于模型训练过程的数据流图，包括训练数据的读取和转换，队列，参数的更新以及周期性监测点生成。
 
-==TensorFlow本质==
+*TensorFlow本质
 
 TensorFlow是一种元编程（meta programming），构建计算图的语言。
 
 TensorFlow求导采用符号微分方法（Symbolic differentiation）。
 
-神经网络搭建，可以很容易的通过TensorFlow的计算图的完成。TensorFlow生成自动求导的计算图。
+深度学习需要搭建大规模神经网络，可以很容易的通过TensorFlow的计算图的完成。TensorFlow生成自动求导的计算图。
+
+*TensorFlow与Python
 
 TensorFlow参考了Python中的Numpy库的很多概念和函数，如Arrays的概念、Shape的概念、reduce_sum()函数，reshape()函数，argmax()函数等等。
 
 TensorFlow中的Tensor可以理解为就是Numpy中Array的概念。当然TensorFlow和Numpy的定位是不同的。
 
 ==TensorFlow的变量和运算 ==
+
+*TensorFlow的变量
 
 <code>
  import tensorflow as tf
@@ -303,6 +309,8 @@ TensorShape([Dimension(2), Dimension(2)])
 TensorShape([Dimension(2), Dimension(2)])
 
  C=tf.matmul(A,B)
+
+*TensorFlow变量的运算
 
  tf.global_variables()
 [<tf.Variable 'Variable:0' shape=(2, 2) dtype=float32_ref>, <tf.Variable 'Variable_1:0' shape=(2, 2) dtype=float32_ref>]
@@ -324,9 +332,7 @@ TensorShape([Dimension(2), Dimension(2)])
  print(sess.run(tf.reduce_sum(C, 1)))
 [ 41.  93.]
 
-=TensorFlow 的表示= 
-
-==Sigmoid 函数/SOFTMAX 函数/SOFTPLUS函数==
+==TensorFlow 激活函数== 
 
 （https://www.tensorflow.org/api_guides/python/nn）
 
@@ -340,13 +346,23 @@ TensorShape([Dimension(2), Dimension(2)])
 
  sess.run(init) //sess.run(tf.global_variables_initializer())
 
+*Sigmoid 函数
+
  print(sess.run(tf.nn.sigmoid(R, name="last")))
+
+*SOFTMAX 函数
 
  print(sess.run(tf.nn.softmax(R,dim=-1, name="last")))
 
+*SOFTPLUS函数
+
  print(sess.run(tf.nn.softplus(R,name="last")))
 
+*ReLU函数
+
  print(sess.run(tf.nn.relu(R,name="XXX")))
+
+*Tensor操作cast
 
  print(sess.run(tf.cast(T, tf.int32)))
 
@@ -354,7 +370,7 @@ TensorShape([Dimension(2), Dimension(2)])
 
  print(sess.run(tf.reduce_mean(tf.cast(T, tf.float32))))
 
-==Tensorflow的reshape函数==
+*Tensor操作reshape函数
 
  tf.reshape()
 
@@ -391,7 +407,7 @@ array([[ 1.],
        [ 6.]], dtype=float32)
 </nowiki>
 
-==tf.argmax==
+*TensorFlow的tf.argmax()函数
 
 tf.argmax is an extremely useful function which gives you the index of the highest entry in a tensor along some axis.
 
@@ -403,11 +419,15 @@ tf.argmax is an extremely useful function which gives you the index of the highe
 
 [1 1 1]
 
-=TensorFlow 实现线性代数运算=
+==TensorFlow 数值计算==
 
-TensorFlow数学运算
+TensorFlow本质上是一个数值计算库（Numerical Computation），完成多种数学运算（math_ops）。
+
+'TensorFlow is a open source software library for high performance numerical computation.'
 
 (https://www.tensorflow.org/api_guides/python/math_ops )
+
+*TensorFlow 线性代数运算
 
 TensorFlow专门设计了线性代数（ Linear Algebra）运算加速器 XLA (Accelerated Linear Algebra)
 
@@ -418,7 +438,6 @@ TensorFlow专门设计了线性代数（ Linear Algebra）运算加速器 XLA (A
 *矩阵加法和乘法 matrix addition and scalar multiplication
 
 *矩阵和向量乘 matrix and vector multiplication
-矩阵和矩阵乘 matrix and matrix multiplication
 
  (https://www.tensorflow.org/api_docs/python/tf/matmul )
 
@@ -426,25 +445,7 @@ TensorFlow专门设计了线性代数（ Linear Algebra）运算加速器 XLA (A
 
  (https://www.tensorflow.org/api_docs/python/tf/matrix_inverse )
 
-=TensorFlow 模型保存与复原= 
-
-TensorFlow Saver类用于保存与恢复模型参数。
-
-<code>
-# Add ops to save and restore all the variables.
- saver = tf.train.Saver()
-
-  # Save the variables to disk.
-  save_path = saver.save(sess, "/tmp/model.ckpt")
-  print("Model saved in file: %s" % save_path)
-
-  saver.restore(sess, "/tmp/model.ckpt")
-  print("Model restored.")
-  # Do some work with the model
-</code>
-
-
-=TensorFlow 网站的教程（链接）=
+=TensorFlow 神经网络模型= 
 
 ==线性模型==
 
@@ -472,6 +473,8 @@ TensorFlow Saver类用于保存与恢复模型参数。
 
 （https://www.tensorflow.org/get_started/tflearn ）
 
+*神经网络建模
+
 ==卷积网络==
 *TensorFlow CNN分类器（MINIST数据集）
 
@@ -490,3 +493,24 @@ https://www.tensorflow.org/tutorials/recurrent
 *TensorFlow 序列对序列模型（seq2seq）
 
 https://www.tensorflow.org/tutorials/seq2seq
+
+==神经网络训练==
+
+*TensorFlow Saver类用于保存与恢复模型参数。
+
+<code>
+# Add ops to save and restore all the variables.
+ saver = tf.train.Saver()
+
+  # Save the variables to disk.
+  save_path = saver.save(sess, "/tmp/model.ckpt")
+  print("Model saved in file: %s" % save_path)
+
+  saver.restore(sess, "/tmp/model.ckpt")
+  print("Model restored.")
+  # Do some work with the model
+</code>
+
+=参考文献=
+
+#Abrahams, Sam, et al. TensorFlow for Machine Intelligence: A Hands-on Introduction to Learning Algorithms. Bleeding Edge Press, 2016.
