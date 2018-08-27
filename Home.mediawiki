@@ -65,9 +65,12 @@ https://docs.python.org/3.6/library/math.html
 [x] python-numpy, http://cs231n.github.io/python-numpy-tutorial/.
 
 ==matplotlib==
+
+ $pip install pillow
+
 （matplotlib/pyplot）展示WaveForm  AudioPlot
 
-<code>
+ 
  import matplotlib.pyplot as plt
  from wavReader import readWav
 
@@ -77,7 +80,7 @@ https://docs.python.org/3.6/library/math.html
 
  plt.show()
 
-</code>
+ 
 
 =Activation Function（激活函数）=
 
@@ -89,7 +92,7 @@ ReLU函数是Softplus函数的钝化版本。ReLU函数有几种推广版本：
 
 渗漏整流线性单元（Leaky ReLU）。
 
-<code>
+
  import matplotlib.pyplot as plt
  import numpy as np
 
@@ -100,13 +103,13 @@ ReLU函数是Softplus函数的钝化版本。ReLU函数有几种推广版本：
  plt.plot(x, relu(x), color='blue', lw=2)
 
  plt.show()
-</code>
+
 
 ==PReLU==
 
 参数化整流线性单元（parametric ReLU）或者PReLU。
 
-<code>
+
  import matplotlib.pyplot as plt
  import numpy as np
  
@@ -115,12 +118,12 @@ ReLU函数是Softplus函数的钝化版本。ReLU函数有几种推广版本：
  
  plt.plot(x, pr(x), color='blue', lw=2)
  plt.show()
-</code>
+
 
 ==Softplus函数 ==
 Softplus函数是ReLu函数的软化版本。
 
-<code>
+
  import matplotlib.pyplot as plt
  import numpy as np
 
@@ -131,7 +134,7 @@ Softplus函数是ReLu函数的软化版本。
  plt.plot(x, softplus(x), color='blue', lw=2)
 
  plt.show()
-</code>
+
 
 == sigmoid函数 ==
 （http://matplotlib.org/）
@@ -150,7 +153,7 @@ Softplus函数是ReLu函数的软化版本。
 ==饱和型S函数==
 saturated function
 
-<code>
+
  import matplotlib.pyplot as plt
  import numpy as np
 
@@ -161,12 +164,12 @@ saturated function
  plt.plot(x, pr(x), color='blue', lw=2)
 
  plt.show()
-</code>
+
 
 ==logit函数 ==
 分对数
 
-<code>
+
  import matplotlib.pyplot as plt
  import numpy as np
 
@@ -177,13 +180,11 @@ saturated function
  plt.plot(x,logit(x), color='blue', lw=2)
 
  plt.show()
-</code>
+
 
 ==SoftSign函数==
 
 
-
-<code>
  import matplotlib.pyplot as plt
  import numpy as np
 
@@ -194,11 +195,11 @@ saturated function
  plt.plot(x,softsign(x), color='blue', lw=2)
 
  plt.show()
-</code>
+
 
 ==tanh函数==
 
-<code>
+ 
  import matplotlib.pyplot as plt
  import numpy as np
 
@@ -209,12 +210,12 @@ saturated function
  plt.plot(x,th(x), color='blue', lw=2)
 
  plt.show()
-</code>
+ 
 
 
 ==hard tanh函数==
 
-<code>
+ 
  import matplotlib.pyplot as plt
  import numpy as np
 
@@ -235,7 +236,7 @@ saturated function
 
  plt.show()
 
-</code>
+ 
 
 ==softmax函数 ==
 
@@ -294,7 +295,7 @@ TensorFlow中的Tensor可以理解为就是Numpy中Array的概念。当然Tensor
 
 *TensorFlow的变量
 
-<code>
+ 
  import tensorflow as tf
  import numpy
 
@@ -320,7 +321,7 @@ TensorShape([Dimension(2), Dimension(2)])
  sess =tf.Session()
 
  sess.run(init)
-</code>
+ 
 
  print(sess.run(C))
 [[ 19.  22.]
@@ -388,24 +389,24 @@ TensorShape([Dimension(2), Dimension(2)])
 
  print(sess.run(tf.reshape(Y,[3,2])))
 
-<nowiki>array([[1 2]
+ array([[1 2]
        [3 4]
        [5 6]], dtype=float32)
-</nowiki>
+ 
  print(sess.run(tf.reshape(Y,[-1])))
 
 array([1 2 3 4 5 6],dtype=float32)
 
  print(sess.run(tf.reshape(Y, [-1,1])))
 
-<nowiki>
+ 
 array([[ 1.],
        [ 2.],
        [ 3.],
        [ 4.],
        [ 5.],
        [ 6.]], dtype=float32)
-</nowiki>
+ 
 
 *TensorFlow的tf.argmax()函数
 
@@ -498,7 +499,7 @@ https://www.tensorflow.org/tutorials/seq2seq
 
 *TensorFlow Saver类用于保存与恢复模型参数。
 
-<code>
+ 
 # Add ops to save and restore all the variables.
  saver = tf.train.Saver()
 
@@ -509,7 +510,7 @@ https://www.tensorflow.org/tutorials/seq2seq
   saver.restore(sess, "/tmp/model.ckpt")
   print("Model restored.")
   # Do some work with the model
-</code>
+ 
 
 =参考文献=
 
