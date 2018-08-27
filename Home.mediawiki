@@ -296,110 +296,110 @@ TensorFlow中的Tensor可以理解为就是Numpy中Array的概念。当然Tensor
 *TensorFlow的变量
 
  
- import tensorflow as tf
- import numpy
+import tensorflow as tf
+import numpy
 
  A=tf.Variable([[1,2],[3,4]], dtype=tf.float32)
- A.get_shape()
+A.get_shape()
 
 TensorShape([Dimension(2), Dimension(2)])
 
  B=tf.Variable([[5,6],[7,8]],dtype=tf.float32)
- B.get_shape()
+B.get_shape()
 
 TensorShape([Dimension(2), Dimension(2)])
 
- C=tf.matmul(A,B)
+C=tf.matmul(A,B)
 
 *TensorFlow变量的运算
 
- tf.global_variables()
+tf.global_variables()
+
 [<tf.Variable 'Variable:0' shape=(2, 2) dtype=float32_ref>, <tf.Variable 'Variable_1:0' shape=(2, 2) dtype=float32_ref>]
 
- init = tf.global_variables_initializer()
+init = tf.global_variables_initializer()
 
- sess =tf.Session()
+sess =tf.Session()
 
- sess.run(init)
- 
+sess.run(init)
 
- print(sess.run(C))
-[[ 19.  22.]
-[ 43.  50.]]
+print(sess.run(C))
 
- print(sess.run(tf.reduce_sum(C, 0)))
+ [[ 19.  22.]
+ [ 43.  50.]]
+
+print(sess.run(tf.reduce_sum(C, 0)))
 [ 62.  72.]
 
- print(sess.run(tf.reduce_sum(C, 1)))
+print(sess.run(tf.reduce_sum(C, 1)))
+
 [ 41.  93.]
 
 ==TensorFlow 激活函数== 
 
 （https://www.tensorflow.org/api_guides/python/nn）
 
- R=tf.Variable([1.,.2,3],dtype=tf.float32)
+R=tf.Variable([1.,.2,3],dtype=tf.float32)
 
- T=tf.Variable([True, True, False, False], dtype=tf.bool)
+T=tf.Variable([True, True, False, False], dtype=tf.bool)
 
- U=tf.Variable([True, True, True, False], dtype=tf.bool)
+U=tf.Variable([True, True, True, False], dtype=tf.bool)
 
- init=tf.global_variables_initializer()
+init=tf.global_variables_initializer()
 
- sess.run(init) //sess.run(tf.global_variables_initializer())
+sess.run(init) //sess.run(tf.global_variables_initializer())
 
 *Sigmoid 函数
 
- print(sess.run(tf.nn.sigmoid(R, name="last")))
+print(sess.run(tf.nn.sigmoid(R, name="last")))
 
 *SOFTMAX 函数
 
- print(sess.run(tf.nn.softmax(R,dim=-1, name="last")))
+print(sess.run(tf.nn.softmax(R,dim=-1, name="last")))
 
 *SOFTPLUS函数
 
- print(sess.run(tf.nn.softplus(R,name="last")))
+print(sess.run(tf.nn.softplus(R,name="last")))
 
 *ReLU函数
 
- print(sess.run(tf.nn.relu(R,name="XXX")))
+print(sess.run(tf.nn.relu(R,name="XXX")))
 
 *Tensor操作cast
 
- print(sess.run(tf.cast(T, tf.int32)))
+print(sess.run(tf.cast(T, tf.int32)))
 
- print(sess.run(tf.cast(T, tf.float32)))
+print(sess.run(tf.cast(T, tf.float32)))
 
- print(sess.run(tf.reduce_mean(tf.cast(T, tf.float32))))
+print(sess.run(tf.reduce_mean(tf.cast(T, tf.float32))))
 
 *Tensor操作reshape函数
 
- tf.reshape()
+tf.reshape()
 
- Y=tf.Variable([[1,2,3],[4,5,6]],dtype=tf.float32)
+Y=tf.Variable([[1,2,3],[4,5,6]], dtype=tf.float32)
 
- sess.run(tf.global_variables_initializer())
+sess.run(tf.global_variables_initializer())
 
- print(sess.run(Y))
+print(sess.run(Y))
 [[1 2 3]
 [4 5 6]]
 
- print(sess.run(tf.reshape(Y,[6])))
+print(sess.run(tf.reshape(Y,[6])))
 [ 1.  2.  3.  4.  5.  6.]
 
+print(sess.run(tf.reshape(Y,[3,2])))
 
- print(sess.run(tf.reshape(Y,[3,2])))
-
- array([[1 2]
+array([[1 2]
        [3 4]
        [5 6]], dtype=float32)
  
- print(sess.run(tf.reshape(Y,[-1])))
+print(sess.run(tf.reshape(Y,[-1])))
 
 array([1 2 3 4 5 6],dtype=float32)
 
- print(sess.run(tf.reshape(Y, [-1,1])))
+print(sess.run(tf.reshape(Y, [-1,1])))
 
- 
 array([[ 1.],
        [ 2.],
        [ 3.],
@@ -412,11 +412,11 @@ array([[ 1.],
 
 tf.argmax is an extremely useful function which gives you the index of the highest entry in a tensor along some axis.
 
- print(sess.run(tf.argmax(Y,1)))
+print(sess.run(tf.argmax(Y,1)))
 
 [2 2]
 
- print(sess.run(tf.argmax(Y,0)))
+print(sess.run(tf.argmax(Y,0)))
 
 [1 1 1]
 
@@ -433,18 +433,18 @@ TensorFlow本质上是一个数值计算库（Numerical Computation），完成�
 TensorFlow专门设计了线性代数（ Linear Algebra）运算加速器 XLA (Accelerated Linear Algebra)
 
 *矩阵和向量的表示 matrix(matrices) and vector(vectors)
- （https://www.tensorflow.org/api_docs/python/tf/add ）
- （https://www.tensorflow.org/api_docs/python/tf/subtract ）
+（https://www.tensorflow.org/api_docs/python/tf/add ）
+（https://www.tensorflow.org/api_docs/python/tf/subtract ）
 
 *矩阵加法和乘法 matrix addition and scalar multiplication
 
 *矩阵和向量乘 matrix and vector multiplication
 
- (https://www.tensorflow.org/api_docs/python/tf/matmul )
+(https://www.tensorflow.org/api_docs/python/tf/matmul )
 
 *矩阵取逆矩阵和矩阵转置运算 matrix inverse/transpose
 
- (https://www.tensorflow.org/api_docs/python/tf/matrix_inverse )
+(https://www.tensorflow.org/api_docs/python/tf/matrix_inverse )
 
 =TensorFlow 神经网络模型= 
 
@@ -498,19 +498,19 @@ https://www.tensorflow.org/tutorials/seq2seq
 ==神经网络训练==
 
 *TensorFlow Saver类用于保存与恢复模型参数。
-
  
-# Add ops to save and restore all the variables.
- saver = tf.train.Saver()
+ //Add ops to save and restore all the variables.
+saver = tf.train.Saver()
 
-  # Save the variables to disk.
-  save_path = saver.save(sess, "/tmp/model.ckpt")
-  print("Model saved in file: %s" % save_path)
+ //Save the variables to disk.
+save_path = saver.save(sess, "/tmp/model.ckpt")
+print("Model saved in file: %s" % save_path)
 
-  saver.restore(sess, "/tmp/model.ckpt")
-  print("Model restored.")
-  # Do some work with the model
- 
+saver.restore(sess, "/tmp/model.ckpt")
+print("Model restored.")
+
+ //Do some work with the model
+XXXXX 
 
 =参考文献=
 
