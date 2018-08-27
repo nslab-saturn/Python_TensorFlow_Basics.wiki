@@ -64,6 +64,10 @@ https://docs.python.org/3.6/library/math.html
 
 [x] python-numpy, http://cs231n.github.io/python-numpy-tutorial/.
 
+==Scipy ==
+
+ $pip install scipy
+
 ==matplotlib==
 
  $pip install pillow
