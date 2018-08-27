@@ -68,9 +68,11 @@ https://docs.python.org/3.6/library/math.html
 
  $pip install scipy
 
-==matplotlib==
+=Python Imaging Library=
 
  $pip install pillow
+
+==matplotlib==
 
 （matplotlib/pyplot）展示WaveForm  AudioPlot
 
@@ -85,7 +87,6 @@ https://docs.python.org/3.6/library/math.html
  plt.show()
 
  
-
 =Activation Function（激活函数）=
 
 ==ReLU函数 ==
