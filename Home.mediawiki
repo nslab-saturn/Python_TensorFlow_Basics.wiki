@@ -270,11 +270,12 @@ saturated function
 
 =Tensorflow软件=
 
-TensorFlow是一个用数据流图(Data flow Graph)进行数值计算的软件库。计算图中的节点表示的数学运算，而计算图的边代表它们之间传送的多维数据阵列（张量）。计算图中的操作都是并发执行的，图中的节点的可变状态（Mutable states）在图的执行中是可以共享的。
+计算图（computational graph）中的节点表示的数学运算，而计算图的边代表它们之间传送的多维数据阵列（张量）（Tensor）。
 
-TensorFlow: is an open source software library for high performance numerical computation.
+TensorFlow是一个用计算图进行数值计算的软件库。在TensorFlow中，计算图中的操作都是并发执行的，图中的节点的可变状态（Mutable states）在图的执行中是可以共享的。
 
-Numerical Computing with MATLAB
+
+TensorFlow: is an open source software library for high performance numerical computation.  ---www.TensorFlow.org
 
 ==TensorFlow原理==
 
@@ -284,11 +285,11 @@ TensorFlow用于模型训练过程的数据流图，包括训练数据的读取�
 
 *TensorFlow本质
 
-TensorFlow是一种元编程（meta programming），构建计算图的语言。
+TensorFlow是一种元编程（meta programming），是构建计算图的语言。
+
+深度学习需要搭建大规模神经网络，可以很容易的通过TensorFlow的计算图的完成。同时，TensorFlow生成自动求导的计算图。
 
 TensorFlow求导采用符号微分方法（Symbolic differentiation）。
-
-深度学习需要搭建大规模神经网络，可以很容易的通过TensorFlow的计算图的完成。TensorFlow生成自动求导的计算图。
 
 *TensorFlow与Python
 
