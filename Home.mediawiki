@@ -275,7 +275,8 @@ saturated function
 TensorFlow是一个用计算图进行数值计算的软件库。在TensorFlow中，计算图中的操作都是并发执行的，图中的节点的可变状态（Mutable states）在图的执行中是可以共享的。
 
 
-TensorFlow: is an open source software library for high performance numerical computation.  ---www.TensorFlow.org
+"TensorFlow: is an open source software library for high performance numerical computation."  
+                                                                   ---www.TensorFlow.org
 
 ==TensorFlow原理==
 
